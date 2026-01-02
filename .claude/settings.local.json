@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "mcp-agent-mail": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp/",
+      "headers": {        "Authorization": "Bearer a7246be52882d5d10f065d5747f690520cff1fe25acf79ca49a4172853cf0221"}
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "cd '/home/ubuntu/Projects/FillerWord2/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations active '/home/ubuntu/Projects/FillerWord2'" },
+          { "type": "command", "command": "cd '/home/ubuntu/Projects/FillerWord2/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli acks pending '/home/ubuntu/Projects/FillerWord2' 'WhiteDog' --limit 20" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      { "matcher": "Edit", "hooks": [ { "type": "command", "command": "cd '/home/ubuntu/Projects/FillerWord2/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations soon '/home/ubuntu/Projects/FillerWord2' --minutes 10" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "AGENT_MAIL_PROJECT='/home/ubuntu/Projects/FillerWord2' AGENT_MAIL_AGENT='WhiteDog' AGENT_MAIL_URL='http://127.0.0.1:8765/mcp/' AGENT_MAIL_TOKEN='a7246be52882d5d10f065d5747f690520cff1fe25acf79ca49a4172853cf0221' AGENT_MAIL_INTERVAL='120' '/home/ubuntu/Projects/FillerWord2/.claude/hooks/check_inbox.sh'" } ] },
+      { "matcher": "mcp__mcp-agent-mail__send_message", "hooks": [ { "type": "command", "command": "cd '/home/ubuntu/Projects/FillerWord2/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli list-acks --project '/home/ubuntu/Projects/FillerWord2' --agent 'WhiteDog' --limit 10" } ] },
+      { "matcher": "mcp__mcp-agent-mail__file_reservation_paths", "hooks": [ { "type": "command", "command": "cd '/home/ubuntu/Projects/FillerWord2/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations list '/home/ubuntu/Projects/FillerWord2'" } ] }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcp-agent-mail": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp/",
+      "headers": {        "Authorization": "Bearer a7246be52882d5d10f065d5747f690520cff1fe25acf79ca49a4172853cf0221"}
+    }
+  }
+}
