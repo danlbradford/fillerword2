@@ -2,3 +2,7 @@
 .bv/
 mcp_agent_mail/
 windsurf.mcp.json
+.beads/daemon.lock
+.beads/daemon.log
+.env
+.claude/settings.local.json
